@@ -24,7 +24,7 @@ compile_commands.json
 install_manifest.txt
 Makefile
 
-
+.venv
 .vscode/
 .idea/
 .vs/
