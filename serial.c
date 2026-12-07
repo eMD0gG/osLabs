@@ -63,6 +63,12 @@ serial_t serial_open(const char *port_name) {
     }
 
     cfmakeraw(&tty);
+    cfsetispeed(&tty, B9600);
+    cfsetospeed(&tty, B9600);
+    tty.c_cflag |= (CLOCAL | CREAD);
+
+    tty.c_cc[VMIN]  = 0;
+    tty.c_cc[VTIME] = 10;
 
     if (tcsetattr(fd, TCSANOW, &tty) != 0) {
         close(fd);
