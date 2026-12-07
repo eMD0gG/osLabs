@@ -98,7 +98,7 @@ int serial_read_line(serial_t port, char *buffer, size_t max_len) {
 #endif
         if (bytes_read == 0) {
             if (pos == 0) return 0;
-            continue;
+            break;
         }
 
         if (ch == '\n') {
