@@ -23,7 +23,7 @@ static inline int net_init(void) {
 }
 
 static inline void net_clean(void) {
-    return WSACleanup();
+    WSACleanup();
 }
 
 static inline void net_perror(const char *msg) {

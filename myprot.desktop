@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=CustomProtocol Client
-Exec=/home/eMD0gG/hello_world/custom_prot_handler.sh %u
+Name=MyProt Client
+Exec=/home/emd0gg/projects/osLabs/myprot_handler.sh %u
 Terminal=true
 NoDisplay=true
 MimeType=x-scheme-handler/myprot;

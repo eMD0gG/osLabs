@@ -1,0 +1,14 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Software\Classes\myprot]
+@="URL:MyProt Protocol"
+"URL Protocol"=""
+
+[HKEY_CURRENT_USER\Software\Classes\myprot\shell]
+@="open"
+
+[HKEY_CURRENT_USER\Software\Classes\myprot\shell\open]
+@=""
+
+[HKEY_CURRENT_USER\Software\Classes\myprot\shell\open\command]
+@="\"C:\\Users\\Vasiliy\\Desktop\\osLabs\\build\\client.exe\" \"%1\""

@@ -4,6 +4,7 @@
 
 
 int main(int argc, char **argv) {
+
     if (argc < 2) {
         printf("usage: %s myprot://127.0.0.1/data/file.blob\n", argv[0]);
         return 1;
@@ -74,9 +75,26 @@ int main(int argc, char **argv) {
 
     uint64_t size = strtoull(line + 3, NULL, 10);
 
-    FILE *f = fopen(out_name, "wb");
+    char full[1024];
+    #ifdef _WIN32
+        const char *home = getenv("USERPROFILE");
+        if (home) {
+            snprintf(full, sizeof full, "%s\\Downloads\\%s", home, out_name);
+        } else {
+            snprintf(full, sizeof full, "%s", out_name);
+        }
+    #else
+        const char *home = getenv("HOME");
+        if (home) {
+            snprintf(full, sizeof full, "%s/Downloads/%s", home, out_name);
+        } else {
+            snprintf(full, sizeof full, "%s", out_name);
+        }
+    #endif
+
+    FILE *f = fopen(full, "wb");
     if (!f) {
-        printf("cannot open: %s\n", out_name);
+        printf("cannot open: %s\n", full);
         net_close(sock);
         return 1;
     }
